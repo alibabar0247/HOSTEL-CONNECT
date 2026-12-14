@@ -2,28 +2,9 @@
 #include "auth.h"
 #include "storage.h"
 #include "student.h"
+#include "warden.h"
 
-// Temporary placeholder portal loops (will be replaced by warden.h and maintenance.h later)
-void runTempWardenPortal(int roomGrid[][ROOMS_PER_FLOOR]) {
-    int choice = -1;
-    do {
-        printBanner("WARDEN PORTAL (PREVIEW)");
-        cout << "Vacant Rooms (Recursive Check): "
-             << countEmptyRoomsRecursive(roomGrid, 0, 0) << " / "
-             << (FLOORS * ROOMS_PER_FLOOR) << "\n";
-        cout << "0. Logout to Main Menu\n";
-        cout << "Select option: ";
-
-        if (!(cin >> choice)) {
-            clearBadInput();
-            continue;
-        }
-        if (choice != 0) {
-            cout << "Warden features coming soon.\n";
-        }
-    } while (choice != 0);
-}
-
+// Temporary preview loop for Maintenance Staff (will be replaced by maintenance.h next)
 void runTempMaintPortal() {
     int choice = -1;
     do {
@@ -31,12 +12,13 @@ void runTempMaintPortal() {
         cout << "0. Logout to Main Menu\n";
         cout << "Select option: ";
 
-        if (!(cin >> choice)) {
+        cin >> choice;
+        if (cin.fail()) {
             clearBadInput();
             continue;
         }
         if (choice != 0) {
-            cout << "Maintenance features coming soon.\n";
+            cout << "Maintenance features coming next.\n";
         }
     } while (choice != 0);
 }
@@ -72,7 +54,8 @@ int main() {
         cout << "0. Save & Exit System\n";
         cout << "Select your role: ";
 
-        if (!(cin >> roleChoice)) {
+        cin >> roleChoice;
+        if (cin.fail()) {
             clearBadInput();
             cout << "Invalid input. Please enter a number (0-3).\n";
             continue;
@@ -81,12 +64,14 @@ int main() {
         switch (roleChoice) {
             case 1:
                 if (loginWarden()) {
-                    runTempWardenPortal(roomGrid);
+                    // Calls Ahmad Hassaan's Warden Portal from warden.cpp
+                    runWardenPortal(roomGrid, students, studentCount, leaves, leaveCount);
                 }
                 break;
             case 2: {
                 Student* activeStudent = loginStudent(students, studentCount);
-                if (activeStudent != nullptr) {
+                if (activeStudent != NULL) {
+                    // Calls Ali Babar's Student Portal from student.cpp
                     runStudentPortal(activeStudent, tickets, ticketCount, leaves, leaveCount);
                 }
                 break;
@@ -97,6 +82,7 @@ int main() {
                 }
                 break;
             case 0:
+                // Saves all updated rooms, students, tickets, and leaves to .txt files
                 saveSystemData(roomGrid, students, studentCount, tickets, ticketCount, leaves, leaveCount);
                 cout << "All records saved. Exiting HOSTEL-CONNECT. Goodbye!\n";
                 break;
