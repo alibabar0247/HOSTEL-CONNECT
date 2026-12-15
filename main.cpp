@@ -3,25 +3,8 @@
 #include "storage.h"
 #include "student.h"
 #include "warden.h"
+#include "maintenance.h"
 
-// Temporary preview loop for Maintenance Staff (will be replaced by maintenance.h next)
-void runTempMaintPortal() {
-    int choice = -1;
-    do {
-        printBanner("MAINTENANCE PORTAL (PREVIEW)");
-        cout << "0. Logout to Main Menu\n";
-        cout << "Select option: ";
-
-        cin >> choice;
-        if (cin.fail()) {
-            clearBadInput();
-            continue;
-        }
-        if (choice != 0) {
-            cout << "Maintenance features coming next.\n";
-        }
-    } while (choice != 0);
-}
 
 int main() {
     // Core System Arrays
@@ -77,10 +60,10 @@ int main() {
                 break;
             }
             case 3:
-                if (loginMaintenance()) {
-                    runTempMaintPortal();
-                }
-                break;
+              if (loginMaintenance()) {
+             runMaintenancePortal(tickets, ticketCount);
+    }
+    break;
             case 0:
                 // Saves all updated rooms, students, tickets, and leaves to .txt files
                 saveSystemData(roomGrid, students, studentCount, tickets, ticketCount, leaves, leaveCount);
