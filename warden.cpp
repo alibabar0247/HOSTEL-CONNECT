@@ -1,6 +1,6 @@
 #include "warden.h"
 
-// 1. Show all rooms in the 2x5 grid and count empty rooms
+// Print the 2x5 room layout and count how many rooms are empty
 void viewRoomGrid(int roomGrid[][ROOMS_PER_FLOOR]) {
     printBanner("2D ROOM OCCUPANCY GRID");
 
@@ -15,7 +15,7 @@ void viewRoomGrid(int roomGrid[][ROOMS_PER_FLOOR]) {
         }
         cout << "\n";
     }
-
+// Start counting empty rooms from the first room on floor 0
     int emptyRooms = countEmptyRoomsRecursive(roomGrid, 0, 0);
     int totalRooms = FLOORS * ROOMS_PER_FLOOR;
     cout << "\nTotal Empty Rooms: " << emptyRooms << " / " << totalRooms << "\n";
@@ -40,7 +40,7 @@ void registerStudent(int roomGrid[][ROOMS_PER_FLOOR],
         return;
     }
 
-    // Check if this Reg # already exists
+    // Check if this Registeration number  already exists
     if (findStudentById(students, studentCount, regId) != NULL) {
         cout << "Student with Reg # " << regId << " is already registered.\n";
         return;
@@ -49,7 +49,7 @@ void registerStudent(int roomGrid[][ROOMS_PER_FLOOR],
     string fullName;
     cin.ignore();
     cout << "Enter Student Full Name: ";
-    getline(cin, fullName);
+    getline(cin, fullName);// Read full name including spaces
     if (fullName == "") {
         cout << "Name cannot be empty.\n";
         return;
@@ -76,7 +76,7 @@ void registerStudent(int roomGrid[][ROOMS_PER_FLOOR],
         return;
     }
 
-    // Subtract 1 because users enter 1-2 and 1-5, while C++ arrays start at 0
+    // Subtract 1 because users enter 1-2 for floors and 1-5 for rooms , while C++ arrays start at index 0
     int f = floorNum - 1;
     int r = roomNum - 1;
 
@@ -114,13 +114,13 @@ void swapStudentRoom(int roomGrid[][ROOMS_PER_FLOOR],
         cout << "Invalid Reg #.\n";
         return;
     }
-
+// Returns pointer to the original record in students[] (NULL if missing)
     Student* sPtr = findStudentById(students, studentCount, regId);
     if (sPtr == NULL) {
         cout << "Student not found.\n";
         return;
     }
-
+// Display current student details before confirming room swap
     cout << "\nName        : " << sPtr->name << "\n";
     cout << "Reg #       : " << sPtr->id << "\n";
     if (sPtr->floor == -1 || sPtr->room == -1) {
@@ -176,7 +176,7 @@ void swapStudentRoom(int roomGrid[][ROOMS_PER_FLOOR],
     cout << "Room updated to Floor " << newFloor << ", Room " << newRoom << "!\n";
 }
 
-// 4. View leave requests and set status to Approved or Rejected
+// 4. View leave requests and set it to Approved or Rejected
 void reviewLeaves(LeaveRequest leaves[], int leaveCount) {
     printBanner("STUDENT LEAVE REQUESTS");
 
