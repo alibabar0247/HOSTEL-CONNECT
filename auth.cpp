@@ -39,7 +39,7 @@ Student* loginStudent(Student students[], int studentCount) {
     int regId;
     string pass;
     printBanner("STUDENT LOGIN");
-    cout << "Enter Reg # (e.g., 2026076): ";
+    cout << "Enter Reg #: ";
 
     if (!(cin >> regId)) {
         clearBadInput();
