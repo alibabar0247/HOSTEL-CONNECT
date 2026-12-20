@@ -6,55 +6,54 @@
 
 using namespace std;
 
-// Hostel & Array Capacity Constants (2 Floors x 5 Single Rooms = 10 Students)
+// hostel size and max array limits (2 floors, 5 single rooms each)
 const int FLOORS = 2;
 const int ROOMS_PER_FLOOR = 5;
 const int MAX_STUDENTS = 10;
 const int MAX_TICKETS = 20;
 const int MAX_LEAVES = 20;
 
-// Default Staff Credentials
+// default logins for warden and maintenance staff
 const string WARDEN_USER = "warden";
 const string WARDEN_PASS = "admin123";
 const string MAINT_USER  = "maint";
 const string MAINT_PASS  = "fix123";
 
-// Persistent File Names
+// txt file names for saving data
 const string ROOMS_FILE    = "rooms.txt";
 const string STUDENTS_FILE = "students.txt";
 const string TICKETS_FILE  = "tickets.txt";
 const string LEAVES_FILE   = "leaves.txt";
 
-// 1. Student Profile, Room & Fines
+// student record structure
 struct Student {
-    int id;             // GIKI Reg # (e.g., 2026076)
-    string name;
+    int id;             // registration number
     string password;
-    int floor;          // 0-indexed (-1 if unassigned)
-    int room;           // 0-indexed (-1 if unassigned)
-    double dues;        // Pending discipline/hostel fines
+    int floor;          // starts from 0 (-1 means no room yet)
+    int room;           // starts from 0 (-1 means no room yet)
+    double dues;        // pending fine amount
     string fineReason;
 };
 
-// 2. Student Leave Application
+// leave request structure
 struct LeaveRequest {
     int leaveId;
     int studentId;
     string reason;
     int days;
-    string status;      // "Pending", "Approved", "Rejected"
+    string status;      // Pending, Approved or Rejected
 };
 
-// 3. Maintenance Complaint & Expense Log
+// maintenance complaint structure
 struct Ticket {
     int ticketId;
     int studentId;
     string issue;
-    string status;      // "Open", "In-Progress", "Resolved"
-    double repairCost;  // Logged by Maintenance Staff
+    string status;      // Open, In-Progress or Resolved
+    double repairCost;  // cost added by maintenance staff
 };
 
-// Shared Utility Function Prototypes (Implemented in utils.cpp)
+// helper functions made in utils.cpp
 void printBanner(string title);
 int countEmptyRoomsRecursive(int grid[][ROOMS_PER_FLOOR], int floor, int room);
 Student* findStudentById(Student students[], int count, int targetId);
