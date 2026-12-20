@@ -1,141 +1,143 @@
-#include "storage.h"
-#include <fstream>
+#include "storage.h"    // includes header file
+#include <fstream>      // Include tool for reading and writing files
 
-// Loads data from .txt files into our arrays when the program starts
-void loadSystemData(int roomGrid[][ROOMS_PER_FLOOR],
-                    Student students[], int& studentCount,
-                    Ticket tickets[], int& ticketCount,
-                    LeaveRequest leaves[], int& leaveCount) {
 
-    // 1. Load 2D Room Grid (2 floors x 5 rooms)
-    ifstream roomFile(ROOMS_FILE);
-    if (roomFile.is_open()) {
-        for (int f = 0; f < FLOORS; f++) {
-            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
-                roomFile >> roomGrid[f][r];
+void loadSystemData(int roomGrid[][ROOMS_PER_FLOOR],   // declares function to load all data from .txt files
+                    Student students[], int& studentCount,    // Students array
+                    Ticket tickets[], int& ticketCount,       // Tickets array
+                    LeaveRequest leaves[], int& leaveCount) {      // Leaves array
+
+    
+    ifstream roomFile(ROOMS_FILE);   // Open the rooms file for reading
+    if (roomFile.is_open()) {             // Check if the file opened properly
+        for (int f = 0; f < FLOORS; f++) {              // Loop through each floor
+            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {     // Loop through each room on floor
+                roomFile >> roomGrid[f][r];        // Read one number from the file into the room slot
             }
         }
-        roomFile.close();
+        roomFile.close();      // Close the rooms file
     } else {
-        // First time running: set all 10 rooms to 0 (vacant)
-        for (int f = 0; f < FLOORS; f++) {
-            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
-                roomGrid[f][r] = 0;
+                             // If the file doesn't exist and is runningb first time 
+        for (int f = 0; f < FLOORS; f++) {              // Loop through each floor
+            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {        // Loop through each room on that floor
+                roomGrid[f][r] = 0;    // Set the room to vacant
             }
         }
     }
 
-    // 2. Load 1D Student Array
+   
     studentCount = 0;
-    ifstream studentFile(STUDENTS_FILE);
-    if (studentFile.is_open()) {
+    ifstream studentFile(STUDENTS_FILE);               // Open the students file for reading
+    if (studentFile.is_open()) {               // Check if the file opened properly
         if (studentFile >> studentCount) {
             studentFile.ignore(); // Move to the next line
-            for (int i = 0; i < studentCount && i < MAX_STUDENTS; i++) {
-                studentFile >> students[i].id;
+            for (int i = 0; i < studentCount && i < MAX_STUDENTS; i++) {  // Read the total number of students
+                studentFile >> students[i].id;     // Read student ID
                 studentFile.ignore();
-                getline(studentFile, students[i].name);
-                getline(studentFile, students[i].password);
-                studentFile >> students[i].floor >> students[i].room >> students[i].dues;
+                getline(studentFile, students[i].name);   // reads full name
+                getline(studentFile, students[i].password);     // reads password
+                studentFile >> students[i].floor >> students[i].room >> students[i].dues;   // reads floor room and dues
                 studentFile.ignore();
-                getline(studentFile, students[i].fineReason);
+                getline(studentFile, students[i].fineReason);    // reads fine reason
             }
         }
-        studentFile.close();
+        studentFile.close();      // close the students file
     }
 
-    // 3. Load 1D Maintenance Tickets Array
+
     ticketCount = 0;
-    ifstream ticketFile(TICKETS_FILE);
-    if (ticketFile.is_open()) {
+    ifstream ticketFile(TICKETS_FILE);      // open tickets file for reading
+    if (ticketFile.is_open()) {    // checks if  file opened properly
         if (ticketFile >> ticketCount) {
             ticketFile.ignore();
-            for (int i = 0; i < ticketCount && i < MAX_TICKETS; i++) {
-                ticketFile >> tickets[i].ticketId >> tickets[i].studentId >> tickets[i].repairCost;
+            for (int i = 0; i < ticketCount && i < MAX_TICKETS; i++) {    // loops through each saved ticket
+                ticketFile >> tickets[i].ticketId >> tickets[i].studentId >> tickets[i].repairCost;  
+                // reads ticket ID student ID and repair cost
                 ticketFile.ignore();
-                getline(ticketFile, tickets[i].issue);
-                getline(ticketFile, tickets[i].status);
+                getline(ticketFile, tickets[i].issue);   // reads issue description
+                getline(ticketFile, tickets[i].status);  // reads ticket status
             }
         }
-        ticketFile.close();
+        ticketFile.close();  // close file
     }
 
-    // 4. Load 1D Leave Requests Array
+
     leaveCount = 0;
-    ifstream leaveFile(LEAVES_FILE);
+    ifstream leaveFile(LEAVES_FILE); // open leaves file for reading
     if (leaveFile.is_open()) {
-        if (leaveFile >> leaveCount) {
+        if (leaveFile >> leaveCount) {   // Read the total number of leave requests
             leaveFile.ignore();
             for (int i = 0; i < leaveCount && i < MAX_LEAVES; i++) {
                 leaveFile >> leaves[i].leaveId >> leaves[i].studentId >> leaves[i].days;
+                // reads leave ID student ID and number of days
                 leaveFile.ignore();
-                getline(leaveFile, leaves[i].reason);
-                getline(leaveFile, leaves[i].status);
+                getline(leaveFile, leaves[i].reason); // reads leave reason
+                getline(leaveFile, leaves[i].status);  // reads leave status
             }
         }
-        leaveFile.close();
+        leaveFile.close();  //close file
     }
 }
 
-// Saves all arrays back into .txt files before the program closes
+
 void saveSystemData(int roomGrid[][ROOMS_PER_FLOOR],
                     Student students[], int studentCount,
                     Ticket tickets[], int ticketCount,
                     LeaveRequest leaves[], int leaveCount) {
 
     // 1. Save 2D Room Grid
-    ofstream roomFile(ROOMS_FILE);
+    ofstream roomFile(ROOMS_FILE);    // open or create the rooms file for writing
     if (roomFile.is_open()) {
-        for (int f = 0; f < FLOORS; f++) {
-            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
-                roomFile << roomGrid[f][r] << " ";
+        for (int f = 0; f < FLOORS; f++) {            // loop through each floor
+            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {      // loop through each room
+                roomFile << roomGrid[f][r] << " ";       // write the rooms value and add space
             }
-            roomFile << "\n";
+            roomFile << "\n";             // Start a new line after each floor
         }
-        roomFile.close();
+        roomFile.close();             // Close and save the rooms file
     }
 
-    // 2. Save 1D Student Array
-    ofstream studentFile(STUDENTS_FILE);
+    
+    ofstream studentFile(STUDENTS_FILE);   // Open students file for writing
     if (studentFile.is_open()) {
         studentFile << studentCount << "\n";
         for (int i = 0; i < studentCount; i++) {
-            studentFile << students[i].id << "\n";
-            studentFile << students[i].name << "\n";
-            studentFile << students[i].password << "\n";
-            studentFile << students[i].floor << " "
-                        << students[i].room << " "
-                        << students[i].dues << "\n";
-            studentFile << students[i].fineReason << "\n";
+            studentFile << students[i].id << "\n";   // Write student ID
+            studentFile << students[i].name << "\n";     // Write student name
+            studentFile << students[i].password << "\n";  // Write student password
+            studentFile << students[i].floor << " "        // Write student floor
+                        << students[i].room << " "             // Write student room
+                        << students[i].dues << "\n";      // Write student dues
+            studentFile << students[i].fineReason << "\n";      // Write student fine reason
         }
-        studentFile.close();
+        studentFile.close();    // close file
     }
 
-    // 3. Save 1D Maintenance Tickets Array
-    ofstream ticketFile(TICKETS_FILE);
+    
+    ofstream ticketFile(TICKETS_FILE);   // Open tickets file for writing
     if (ticketFile.is_open()) {
         ticketFile << ticketCount << "\n";
         for (int i = 0; i < ticketCount; i++) {
-            ticketFile << tickets[i].ticketId << " "
-                       << tickets[i].studentId << " "
-                       << tickets[i].repairCost << "\n";
-            ticketFile << tickets[i].issue << "\n";
-            ticketFile << tickets[i].status << "\n";
+            ticketFile << tickets[i].ticketId << " "   // Write ticket ID 
+                       << tickets[i].studentId << " "    // Write student ID
+                       << tickets[i].repairCost << "\n";   // Write repaircost
+            ticketFile << tickets[i].issue << "\n";       // write issue
+            ticketFile << tickets[i].status << "\n";            // write status
         }
-        ticketFile.close();
+        ticketFile.close();              // close file
     }
 
-    // 4. Save 1D Leave Requests Array
-    ofstream leaveFile(LEAVES_FILE);
+    
+    ofstream leaveFile(LEAVES_FILE);    // Open leaves file for writing
     if (leaveFile.is_open()) {
         leaveFile << leaveCount << "\n";
         for (int i = 0; i < leaveCount; i++) {
-            leaveFile << leaves[i].leaveId << " "
-                       << leaves[i].studentId << " "
-                       << leaves[i].days << "\n";
-            leaveFile << leaves[i].reason << "\n";
-            leaveFile << leaves[i].status << "\n";
+            leaveFile << leaves[i].leaveId << " "    //write leave ID
+                       << leaves[i].studentId << " "   //write student ID
+                       << leaves[i].days << "\n";        //write days
+            leaveFile << leaves[i].reason << "\n";        // write reason
+            leaveFile << leaves[i].status << "\n";    // status
         }
-        leaveFile.close();
+        leaveFile.close();          // close file
     }
 }
