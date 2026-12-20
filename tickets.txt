@@ -1,0 +1,16 @@
+5
+501 2026076 0
+socket  not working
+Open
+502 2026098 250
+cupboard lock jammed.
+Resolved
+503 2026072 0
+ethernet cable not working.
+Resolved
+504 2026090 0
+charger burnt due voltage fluctuations
+In-Progress
+505 2026090 1500
+chair broken
+Resolved
