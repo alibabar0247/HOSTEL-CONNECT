@@ -28,6 +28,7 @@ const string LEAVES_FILE   = "leaves.txt";
 // student record structure
 struct Student {
     int id;             // registration number
+    string name;
     string password;
     int floor;          // starts from 0 (-1 means no room yet)
     int room;           // starts from 0 (-1 means no room yet)
