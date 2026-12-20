@@ -10,9 +10,9 @@ int countResolvedRecursive(Ticket tickets[], int index, int ticketCount) {
 }
 
 void runMaintenancePortal(Ticket tickets[], int ticketCount) {
-    int choice = -1;
+    int choice = -1; //Initialize menu choice
 
-    do {
+    do { //Repeat menu until logout
         printBanner("MAINTENANCE STAFF PORTAL");
         cout << "1. View All Complaint Tickets\n";
         cout << "2. Update Ticket Status & Repair Cost\n";
@@ -21,20 +21,20 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
         cout << "0. Logout to Main Menu\n";
         cout << "Select option: ";
 
-        if (!(cin >> choice)) {
+        if (!(cin >> choice)) { //Validate user input
             clearBadInput();
             cout << "Invalid input. Please enter a number (0-4).\n";
             continue;
         }
 
-        switch (choice) {
+        switch (choice) { //Execute selected menu option
             case 1: {
                 // Option 1: View all tickets
                 printBanner("ALL COMPLAINT TICKETS");
                 if (ticketCount == 0) {
                     cout << "No maintenance tickets found.\n";
                 } else {
-                    for (int i = 0; i < ticketCount; i++) {
+                    for (int i = 0; i < ticketCount; i++) { //Traverse array to display tickets
                         cout << "Ticket ID : " << tickets[i].ticketId << "\n";
                         cout << "Student ID: " << tickets[i].studentId << "\n";
                         cout << "Issue     : " << tickets[i].issue << "\n";
@@ -62,9 +62,9 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
                     break;
                 }
 
-                int foundIndex = -1;
+                int foundIndex = -1; //Initialize ticket search index
                 for (int i = 0; i < ticketCount; i++) {
-                    if (tickets[i].ticketId == searchId) {
+                    if (tickets[i].ticketId == searchId) { //Search ticket by its ID
                         foundIndex = i;
                         break;
                     }
@@ -84,7 +84,7 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
                         break;
                     }
 
-                    if (statusChoice == 1) {
+                    if (statusChoice == 1) { //Assign selected ticket status
                         tickets[foundIndex].status = "In-Progress";
                     } else {
                         tickets[foundIndex].status = "Resolved";
@@ -98,7 +98,7 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
                         break;
                     }
 
-                    tickets[foundIndex].repairCost = cost;
+                    tickets[foundIndex].repairCost = cost; //Update repair cost
                     cout << "Ticket #" << searchId << " updated successfully!\n";
                 }
                 break;
@@ -124,11 +124,11 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
                     break;
                 }
 
-                string targetStatus = "Open";
+                string targetStatus = "Open"; //Set default filter status
                 if (filterChoice == 2) targetStatus = "In-Progress";
                 if (filterChoice == 3) targetStatus = "Resolved";
 
-                int matchCount = 0;
+                int matchCount = 0; //Initialize matching ticket counter
                 cout << "\n--- Tickets with Status: " << targetStatus << " ---\n";
                 for (int i = 0; i < ticketCount; i++) {
                     if (tickets[i].status == targetStatus) {
@@ -151,7 +151,7 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
                 printBanner("MAINTENANCE SUMMARY REPORT");
                 int openCount = 0;
                 int inProgressCount = 0;
-                double totalCost = 0.0;
+                double totalCost = 0.0; //Initialize total expense
 
                 for (int i = 0; i < ticketCount; i++) {
                     if (tickets[i].status == "Open") {
@@ -159,7 +159,7 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
                     } else if (tickets[i].status == "In-Progress") {
                         inProgressCount++;
                     }
-                    totalCost += tickets[i].repairCost;
+                    totalCost += tickets[i].repairCost; //Calculate total repair expense
                 }
 
                 int resolvedCount = countResolvedRecursive(tickets, 0, ticketCount);
@@ -167,7 +167,7 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
                 cout << "Total Tickets Logged : " << ticketCount << "\n";
                 cout << "Open Tickets         : " << openCount << "\n";
                 cout << "In-Progress Tickets  : " << inProgressCount << "\n";
-                cout << "Resolved (Recursive) : " << resolvedCount << "\n";
+                cout << "Resolved : " << resolvedCount << "\n";
                 cout << "Total Repair Expense : Rs. " << totalCost << "\n";
                 break;
             }
@@ -179,5 +179,5 @@ void runMaintenancePortal(Ticket tickets[], int ticketCount) {
             default:
                 cout << "Invalid selection. Please choose 0-4.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0); //Continue menu until logout
 }
