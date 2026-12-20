@@ -1,6 +1,6 @@
 #include "auth.h"
 
-// Verifies Warden username and password against constants in config.h
+// checks warden username and password
 bool loginWarden() {
     string user, pass;
     printBanner("WARDEN LOGIN");
@@ -17,7 +17,7 @@ bool loginWarden() {
     return false;
 }
 
-// Verifies Maintenance Staff username and password
+// checks maintenance staff username and password
 bool loginMaintenance() {
     string user, pass;
     printBanner("MAINTENANCE STAFF LOGIN");
@@ -34,12 +34,12 @@ bool loginMaintenance() {
     return false;
 }
 
-// Searches students[] by Reg # and returns a pointer to the logged-in Student (or nullptr)
+// finds student by reg number and returns a pointer to them
 Student* loginStudent(Student students[], int studentCount) {
     int regId;
     string pass;
     printBanner("STUDENT LOGIN");
-    cout << "Enter Reg #: ";
+   cout << "Enter Reg #: ";
 
     if (!(cin >> regId)) {
         clearBadInput();
@@ -47,7 +47,7 @@ Student* loginStudent(Student students[], int studentCount) {
         return nullptr;
     }
 
-    // Reuses pointer lookup from utils.cpp
+    // search for student using helper from utils.cpp
     Student* sPtr = findStudentById(students, studentCount, regId);
     if (sPtr == nullptr) {
         cout << "No student account found with Reg # " << regId << ".\n";
@@ -57,10 +57,9 @@ Student* loginStudent(Student students[], int studentCount) {
     cout << "Enter Password: ";
     cin >> pass;
 
-    if (pass == sPtr->password) {
+   if (pass == sPtr->password) {
         cout << "Login successful! Welcome, " << sPtr->name << ".\n";
         return sPtr;
-    }
 
     cout << "Incorrect password.\n";
     return nullptr;

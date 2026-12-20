@@ -3,7 +3,7 @@
 
 #include "config.h"
 
-// Role-based authentication prototypes (Implemented in auth.cpp)
+// login functions made in auth.cpp
 bool loginWarden();
 bool loginMaintenance();
 Student* loginStudent(Student students[], int studentCount);
