@@ -7,7 +7,7 @@
 
 
 int main() {
-    // Core System Arrays
+    // arrays to store rooms, students, tickets and leaves
     int roomGrid[FLOORS][ROOMS_PER_FLOOR] = {0};
     Student students[MAX_STUDENTS];
     int studentCount = 0;
@@ -18,10 +18,10 @@ int main() {
     LeaveRequest leaves[MAX_LEAVES];
     int leaveCount = 0;
 
-    // Load saved records from .txt files on startup
+   // load old data from txt files when program starts
     loadSystemData(roomGrid, students, studentCount, tickets, ticketCount, leaves, leaveCount);
 
-    // Starter student if students.txt does not exist yet
+    // add one default student if no data is saved yet
     if (studentCount == 0) {
         students[0] = {2026076, "Ahmad Mustafa Khan", "pass123", 0, 0, 0.0, ""};
         roomGrid[0][0] = 2026076;
@@ -47,25 +47,26 @@ int main() {
         switch (roleChoice) {
             case 1:
                 if (loginWarden()) {
-                    // Calls Ahmad Hassaan's Warden Portal from warden.cpp
+                    // open warden portal
                     runWardenPortal(roomGrid, students, studentCount, leaves, leaveCount);
                 }
                 break;
             case 2: {
                 Student* activeStudent = loginStudent(students, studentCount);
                 if (activeStudent != NULL) {
-                    // Calls Ali Babar's Student Portal from student.cpp
+                    // open student portal
                     runStudentPortal(activeStudent, tickets, ticketCount, leaves, leaveCount);
                 }
                 break;
             }
             case 3:
               if (loginMaintenance()) {
+                // open maintenance portal
              runMaintenancePortal(tickets, ticketCount);
     }
     break;
             case 0:
-                // Saves all updated rooms, students, tickets, and leaves to .txt files
+                // save all data to txt files before closing
                 saveSystemData(roomGrid, students, studentCount, tickets, ticketCount, leaves, leaveCount);
                 cout << "All records saved. Exiting HOSTEL-CONNECT. Goodbye!\n";
                 break;
