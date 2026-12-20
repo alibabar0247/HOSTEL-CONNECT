@@ -1,131 +1,132 @@
-#include "student.h"
+#include "student.h"    // Connect this file to its header file
 
-// Feature 1: Uses a pointer (activeStudent) to show the student's room & fines
-void viewStudentProfile(Student* activeStudent) {
-    printBanner("MY PROFILE, ROOM & FINES");
-    cout << "Name         : " << activeStudent->name << "\n";
-    cout << "Reg #        : " << activeStudent->id << "\n";
 
-    // Check if the Warden has assigned a room yet (-1 means not assigned)
+void viewStudentProfile(Student* activeStudent) {    // Function to show the loggedin students profile room and fines
+    printBanner("MY PROFILE, ROOM & FINES");    // Print a heading banner
+    cout << "Name         : " << activeStudent->name << "\n";   // print students name
+    cout << "Reg #        : " << activeStudent->id << "\n";    // print students registration ID
+
+    // Check if the Warden has assigned a room yet -1 means not assigned
     if (activeStudent->floor == -1 || activeStudent->room == -1) {
         cout << "Assigned Room: Not Assigned Yet\n";
     } else {
-        // Add +1 because arrays start at 0, but floors/rooms start at 1
+        // Add +1 because arrays start at 0 but floorsandrooms start at 1
         cout << "Assigned Room: Floor " << (activeStudent->floor + 1)
              << ", Room " << (activeStudent->room + 1) << "\n";
     }
 
-    cout << "Pending Dues : PKR " << activeStudent->dues << "\n";
-    if (activeStudent->dues > 0) {
-        cout << "Fine Reason  : " << activeStudent->fineReason << "\n";
+    cout << "Pending Dues : PKR " << activeStudent->dues << "\n";  //print pending dues
+    if (activeStudent->dues > 0) { // Check if the student actually owes money
+        cout << "Fine Reason  : " << activeStudent->fineReason << "\n";  // Print the reason for the fine
     }
 }
 
-// Feature 2: Adds a new leave request (uses pass-by-reference int& leaveCount)
-void applyForLeave(Student* activeStudent, LeaveRequest leaves[], int& leaveCount) {
-    printBanner("APPLY FOR LEAVE");
 
-    if (leaveCount >= MAX_LEAVES) {
+void applyForLeave(Student* activeStudent, LeaveRequest leaves[], int& leaveCount) {  // Function to let the student submit a leave request
+    printBanner("APPLY FOR LEAVE");    // Print a heading banner
+
+    if (leaveCount >= MAX_LEAVES) {            // Check if the leaves array is full
         cout << "Cannot submit more leave requests (limit reached).\n";
-        return;
+        return;     // Exit the function early
     }
 
-    string reason;
-    int days;
+    string reason;    //declared reason as string
+    int days;         //declared days
 
-    cin.ignore(); // Clear leftover Enter key from menu input
-    cout << "Enter reason for leave: ";
-    getline(cin, reason);
+    cin.ignore(); // clear leftover Enter key from menu input
+    cout << "Enter reason for leave: ";          // ask the student for the reason
+    getline(cin, reason);                // read the full line of text
 
-    cout << "Enter number of days: ";
-    if (!(cin >> days) || days <= 0) {
-        clearBadInput();
-        cout << "Invalid number of days.\n";
-        return;
+    cout << "Enter number of days: ";      // ask for the number of days
+    if (!(cin >> days) || days <= 0) {     // check if input is invalid
+        clearBadInput();       // reset cin if user typed letters
+        cout << "Invalid number of days.\n";   // show error message
+        return;     // exit the function early
     }
 
-    // Store the new leave request in the next empty slot of leaves[]
-    leaves[leaveCount].leaveId = 101 + leaveCount;
-    leaves[leaveCount].studentId = activeStudent->id;
-    leaves[leaveCount].reason = reason;
-    leaves[leaveCount].days = days;
-    leaves[leaveCount].status = "Pending";
+    
+    leaves[leaveCount].leaveId = 101 + leaveCount;   // assigns a unique Leave ID starting at 101
+    leaves[leaveCount].studentId = activeStudent->id;  // save this students ID with the leave request
+    leaves[leaveCount].reason = reason; // save the reason
+    leaves[leaveCount].days = days;    // save the number of days
+    leaves[leaveCount].status = "Pending";    // set default status to Pending
 
     cout << "Leave submitted! Your Leave ID is #" << leaves[leaveCount].leaveId << "\n";
-    leaveCount++; // Increase total leave count
+    leaveCount++; // Incrmeant total leave count
 }
 
-// Feature 3: Logs a maintenance complaint (uses pass-by-reference int& ticketCount)
-void submitComplaint(Student* activeStudent, Ticket tickets[], int& ticketCount) {
-    printBanner("SUBMIT MAINTENANCE COMPLAINT");
 
-    if (ticketCount >= MAX_TICKETS) {
-        cout << "Ticket list is full.\n";
-        return;
+void submitComplaint(Student* activeStudent, Ticket tickets[], int& ticketCount) {  // function to let the student submit a maintenance complaint
+    printBanner("SUBMIT MAINTENANCE COMPLAINT");  // print a heading banner
+
+    if (ticketCount >= MAX_TICKETS) {       // check if the tickets array is full
+        cout << "Ticket list is full.\n";    // Show full list message
+        return;       // Exit the function early
     }
 
-    string issue;
-    cin.ignore(); // Clear leftover Enter key from menu input
-    cout << "Describe the problem (e.g., broken fan or light): ";
+    string issue;      //declaring issue as string
+    cin.ignore(); 
+    cout << "Describe the problem (e.g., broken fan or light): "; // ask the student to describe the problem
     getline(cin, issue);
 
-    // Store the new ticket in the next empty slot of tickets[]
-    tickets[ticketCount].ticketId = 501 + ticketCount;
-    tickets[ticketCount].studentId = activeStudent->id;
-    tickets[ticketCount].issue = issue;
-    tickets[ticketCount].status = "Open";
-    tickets[ticketCount].repairCost = 0.0;
+    
+    tickets[ticketCount].ticketId = 501 + ticketCount; // assign a unique Ticket ID starting at 501
+    tickets[ticketCount].studentId = activeStudent->id;  // save this students ID with the ticket
+    tickets[ticketCount].issue = issue;    // save the problem description
+    tickets[ticketCount].status = "Open";    // set default status to Open
+    tickets[ticketCount].repairCost = 0.0;   // start repair cost at 0
 
     cout << "Complaint submitted! Your Ticket ID is #" << tickets[ticketCount].ticketId << "\n";
-    ticketCount++; // Increase total ticket count
+    ticketCount++; // Incremeant total ticket count
 }
 
-// Feature 4: Loops through arrays to show only this student's leaves & tickets
-// (Uses pass-by-value for ticketCount & leaveCount since we only read them)
-void trackMyRequests(Student* activeStudent,
+
+void trackMyRequests(Student* activeStudent,    // function to sshow students leaves and tickets
                      Ticket tickets[], int ticketCount,
                      LeaveRequest leaves[], int leaveCount) {
     printBanner("MY LEAVES & REPAIR TICKETS");
 
-    cout << "--- My Leave Applications ---\n";
+    cout << "--- My Leave Applications ---\n";         // Print a heading banner
     bool hasLeaves = false;
     for (int i = 0; i < leaveCount; i++) {
-        if (leaves[i].studentId == activeStudent->id) {
-            cout << "Leave #" << leaves[i].leaveId
-                 << " | Days: " << leaves[i].days
-                 << " | Reason: " << leaves[i].reason
-                 << " | Status: " << leaves[i].status << "\n";
+        if (leaves[i].studentId == activeStudent->id) {   // checks if leave belongs to this student
+            cout << "Leave #" << leaves[i].leaveId  // print Leave ID
+                 << " | Days: " << leaves[i].days  // print number of days
+                 << " | Reason: " << leaves[i].reason   // print reason
+                 << " | Status: " << leaves[i].status << "\n";     // mark that we found at least one leave
             hasLeaves = true;
         }
     }
-    if (!hasLeaves) {
-        cout << "No leave applications found.\n";
+    if (!hasLeaves) {     // check for no leave requests found
+        cout << "No leave applications found.\n";      // tell the student none were found
     }
 
-    cout << "\n--- My Maintenance Complaints ---\n";
-    bool hasTickets = false;
+    cout << "\n--- My Maintenance Complaints ---\n"; // print section header for maintenance tickets
+    bool hasTickets = false;        // tracks whether any tickets were found
     for (int i = 0; i < ticketCount; i++) {
         if (tickets[i].studentId == activeStudent->id) {
-            cout << "Ticket #" << tickets[i].ticketId
-                 << " | Issue: " << tickets[i].issue
-                 << " | Status: " << tickets[i].status << "\n";
+            cout << "Ticket #" << tickets[i].ticketId     // print Ticket ID
+                 << " | Issue: " << tickets[i].issue   // print Ticket issue
+                 << " | Status: " << tickets[i].status << "\n";    // print Ticket status
             hasTickets = true;
         }
     }
-    if (!hasTickets) {
-        cout << "No maintenance complaints found.\n";
+    if (!hasTickets) {               // checks if no tickets were found
+        cout << "No maintenance complaints found.\n";         // Tell the student none were found
     }
 }
 
-// Student Portal menu loop
-void runStudentPortal(Student* activeStudent,
+
+void runStudentPortal(Student* activeStudent,             // main menu loop for the Student Portal
                       Ticket tickets[], int& ticketCount,
                       LeaveRequest leaves[], int& leaveCount) {
     int choice = -1;
-    do {
-        printBanner("STUDENT PORTAL");
-        cout << "Welcome, " << activeStudent->name
-             << " (Reg #: " << activeStudent->id << ")\n\n";
+    do {                 // start loop that repeats until choice is 0
+        printBanner("STUDENT PORTAL");       // print portal heading banner
+        cout << "Welcome, " << activeStudent->name     // print welcome message with student name
+             << " (Reg #: " << activeStudent->id << ")\n\n"; // Print student registration ID
+
+             // print options
         cout << "1. View My Profile, Room & Pending Fines\n";
         cout << "2. Apply for Leave\n";
         cout << "3. Submit a Maintenance Complaint\n";
@@ -133,13 +134,13 @@ void runStudentPortal(Student* activeStudent,
         cout << "0. Logout to Main Menu\n";
         cout << "Select option: ";
 
-        if (!(cin >> choice)) {
-            clearBadInput();
-            cout << "Invalid input. Enter a number (0-4).\n";
+        if (!(cin >> choice)) {    // check if user typed something that isn't a number
+            clearBadInput();      // reset cin so it works again
+            cout << "Invalid input. Enter a number (0-4).\n";   // show error message
             continue;
         }
 
-        switch (choice) {
+        switch (choice) {   // calls function based on the users choice
             case 1:
                 viewStudentProfile(activeStudent);
                 break;
@@ -158,5 +159,5 @@ void runStudentPortal(Student* activeStudent,
             default:
                 cout << "Invalid option. Choose 0-4.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0);    //loop ending condition
 }
