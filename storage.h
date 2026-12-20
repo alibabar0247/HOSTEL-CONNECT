@@ -1,17 +1,17 @@
-#ifndef STORAGE_H
-#define STORAGE_H
+#ifndef STORAGE_H      // Check if STORAGE_H is defined or not
+#define STORAGE_H      // Define STORAGE_H so this file is not included twice
 
-#include "config.h"
+#include "config.h"        // Include data and file names from config.h
 
-// Functions to load and save all hostel data using files
-void loadSystemData(int roomGrid[][ROOMS_PER_FLOOR],
-                    Student students[], int& studentCount,
-                    Ticket tickets[], int& ticketCount,
-                    LeaveRequest leaves[], int& leaveCount);
 
-void saveSystemData(int roomGrid[][ROOMS_PER_FLOOR],
-                    Student students[], int studentCount,
-                    Ticket tickets[], int ticketCount,
-                    LeaveRequest leaves[], int leaveCount);
+void loadSystemData(int roomGrid[][ROOMS_PER_FLOOR],             // Declare function to load data from files
+                    Student students[], int& studentCount,     // Array of students
+                    Ticket tickets[], int& ticketCount,      // Array of tickets
+                    LeaveRequest leaves[], int& leaveCount);   // Array of leave requests
 
-#endif
+void saveSystemData(int roomGrid[][ROOMS_PER_FLOOR],      // Declare function to save data to files
+                    Student students[], int studentCount,     // Array of students and its count (read-only)
+                    Ticket tickets[], int ticketCount,         // Array of tickets and its count (read-only)
+                    LeaveRequest leaves[], int leaveCount);     // Array of leave requests and its count (read-only)
+
+#endif    // end of header file
